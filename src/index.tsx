@@ -19,5 +19,4 @@ app.get("/time", (c) => {
   return c.json({ now: new Date().toISOString() });
 });
 app.notFound((c) => c.json({ error: "Not found", path: c.req.path }, 404));
-
 export default app; // Bun sees a default export with fetch() and serves it
