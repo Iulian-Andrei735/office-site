@@ -1,6 +1,7 @@
 // hono.ts — the same server with a framework
 import { Hono } from "hono";
 import { logger } from "hono/logger";
+import {stringPages } from "./string-pages";
 
 const app = new Hono();
 app.use(logger()); // one line: every request logged with status and time
@@ -24,7 +25,9 @@ app.get("/teapot", (c) => {
   return c.text("I'm a teapot", 418);
 });
 app.get("/home", (c) => c.redirect("/"));
-
+app.route("/strings", stringPages);
 app.notFound((c) => c.json({ error: "Not found", path: c.req.path }, 404));
+
+app.get("/watch", (c) => c.text("I restarted on my own\n"));
 
 export default app; // Bun sees a default export with fetch() and serves it
