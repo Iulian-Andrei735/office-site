@@ -13,6 +13,7 @@ const entrances: Entrance[] = [
   { id: 1, address: "Str. Lalelelor 4, scara A", floors: 4, hasElevator: false },
   { id: 2, address: "Bd. Unirii 12, scara B", floors: 10, hasElevator: true },
   { id: 3, address: "Calea Victoriei 101", floors: 7, hasElevator: true },
+  
 ];
 
 export const entrancesApi = new Hono();
