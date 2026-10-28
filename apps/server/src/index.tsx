@@ -27,7 +27,6 @@ app.get("/api/status", (c) =>
   c.json({ ok: true, uptime: Math.round(process.uptime()), requestId: c.get("requestId") }),
 );
 
-
 app.use("/api/*", cors({ origin: "http://localhost:5173" }));
 app.use("/*", serveStatic({ root: "./public" }));
 
