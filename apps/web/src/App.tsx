@@ -1,11 +1,10 @@
 // apps/web/src/App.tsx — the list comes from the server
-import { useEffect, useState } from "react";
+
 import type { Entrance } from "@office/shared";
+import { useEffect, useState } from "react";
 import { EntranceForm } from "./EntranceForm";
 
 const API = "http://localhost:3000";
-
-
 
 function EntranceItem({ entrance }: { entrance: Entrance }) {
   return (

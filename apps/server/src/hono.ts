@@ -13,7 +13,7 @@ app.get("/", (c) => {
 app.get("/echo", (c) => c.json({ hello: c.req.query("name") ?? "stranger" }));
 app.post("/echo", async (c) => {
   const body = await c.req.text();
-  return c.json({ youSent: body, contentType: c.req.header("content-type") });
+  return c.json({ contentType: c.req.header("content-type"), youSent: body });
 });
 app.get("/time", (c) => {
   c.header("Cache-Control", "no-store");
