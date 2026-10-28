@@ -8,6 +8,7 @@ import {Layout} from "./views/Layout";
 import { serveStatic } from "@hono/bun";
 import { readdir } from "node:fs/promises";
 import { entrancesApi } from "./entrances";
+import { cors } from "hono/cors";
 
 
 type Env = { Variables: { requestId: string } };
@@ -25,6 +26,9 @@ app.use(async (c, next) => {
 app.get("/api/status", (c) =>
   c.json({ ok: true, uptime: Math.round(process.uptime()), requestId: c.get("requestId") }),
 );
+
+
+app.use("/api/*", cors({ origin: "http://localhost:5173" }));
 app.use("/*", serveStatic({ root: "./public" }));
 
 app.get("/echo", (c) => c.json({ hello: c.req.query("name") ?? "stranger" }));
