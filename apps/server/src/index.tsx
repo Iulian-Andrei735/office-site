@@ -5,6 +5,7 @@ import { serveStatic } from "@hono/bun";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { buildingsApi } from "./buildings";
 import { team } from "./data";
 import { entrancesApi } from "./entrances";
 import { etaPages } from "./eta-pages";
@@ -53,6 +54,7 @@ app.get("/hello", (c) =>
 );
 app.get("/teapot", (c) => c.text("I'm a teapot", 418));
 app.get("/home", (c) => c.redirect("/"));
+app.route("/api/buildings", buildingsApi);
 app.route("/api/entrances", entrancesApi);
 app.route("/strings", stringPages);
 // step 5: pages from an engine
