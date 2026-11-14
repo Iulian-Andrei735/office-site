@@ -1,4 +1,4 @@
-// hono.ts — the same server with a framework
+// src/index.tsx — the office site
 
 import { readdir } from "node:fs/promises";
 import { serveStatic } from "@hono/bun";
@@ -10,14 +10,15 @@ import { team } from "./data";
 import { entrancesApi } from "./entrances";
 import { etaPages } from "./eta-pages";
 import { stringPages } from "./string-pages";
+import { surveysApi } from "./surveys";
 import { Layout } from "./views/Layout";
 
 interface Env {
   Variables: { requestId: string };
 }
 const app = new Hono<Env>();
+app.use(logger());
 
-app.use(logger()); // one line: every request logged with status and time
 app.use(async (c, next) => {
   const started = performance.now();
   c.set("requestId", crypto.randomUUID().slice(0, 8));
@@ -26,40 +27,11 @@ app.use(async (c, next) => {
   c.header("X-Request-Id", c.get("requestId"));
   c.header("X-Response-Time", `${ms}ms`);
 });
-app.get("/api/status", (c) =>
-  c.json({
-    ok: true,
-    requestId: c.get("requestId"),
-    uptime: Math.round(process.uptime()),
-  })
-);
 
 app.use("/api/*", cors({ origin: "http://localhost:5173" }));
-app.use("/*", serveStatic({ root: "./public" }));
 
-app.get("/echo", (c) => c.json({ hello: c.req.query("name") ?? "stranger" }));
-app.post("/echo", async (c) => {
-  const body = await c.req.text();
-  return c.json({ contentType: c.req.header("content-type"), youSent: body });
-});
-app.get("/time", (c) => {
-  c.header("Cache-Control", "no-store");
-  return c.json({ now: new Date().toISOString() });
-});
-app.get("/api/status", (c) =>
-  c.json({ ok: true, uptime: Math.round(process.uptime()) })
-);
-app.get("/hello", (c) =>
-  c.html(`<h1>Hello, ${c.req.query("name") ?? "stranger"}!</h1>`)
-);
-app.get("/teapot", (c) => c.text("I'm a teapot", 418));
-app.get("/home", (c) => c.redirect("/"));
-app.route("/api/buildings", buildingsApi);
-app.route("/api/entrances", entrancesApi);
-app.route("/strings", stringPages);
-// step 5: pages from an engine
-app.route("/eta", etaPages);
-// step 6: pages from components
+app.use("*", serveStatic({ root: "./public" }));
+
 app.get("/", (c) => {
   const name = c.req.query("name") ?? "stranger";
   return c.html(
@@ -82,7 +54,43 @@ app.get("/team", (c) =>
     </Layout>
   )
 );
-// step 7b: a page that lists a folder
+app.get("/echo", (c) => c.json({ hello: c.req.query("name") ?? "stranger" }));
+app.post("/echo", async (c) => {
+  const body = await c.req.text();
+  return c.json({ contentType: c.req.header("content-type"), youSent: body });
+});
+app.get("/time", (c) => {
+  c.header("Cache-Control", "no-store");
+  return c.json({ now: new Date().toISOString() });
+});
+
+// step 3: responses by hand
+app.get("/api/status", (c) =>
+  c.json({
+    ok: true,
+    requestId: c.get("requestId"),
+    uptime: Math.round(process.uptime()),
+  })
+);
+app.get("/hello", (c) =>
+  c.html(`<h1>Hello, ${c.req.query("name") ?? "stranger"}!</h1>`)
+);
+app.get("/teapot", (c) => {
+  c.header("X-Brewed-By", "Hono");
+  return c.text("I'm a teapot\n", 418);
+});
+app.get("/home", (c) => c.redirect("/"));
+
+app.route("/api/buildings", buildingsApi);
+app.route("/api/entrances", entrancesApi);
+app.route("/api/surveys", surveysApi);
+
+// step 4: pages from strings
+app.route("/strings", stringPages);
+
+// step 5: pages from an engine
+app.route("/eta", etaPages);
+
 app.get("/files", async (c) => {
   const names = await readdir("./public");
   const files = names.map((name) => ({
@@ -102,7 +110,6 @@ app.get("/files", async (c) => {
     </Layout>
   );
 });
-// step 9: the about page (branch feat/about-page)
 app.get("/about", (c) =>
   c.html(
     <Layout title="About">
@@ -114,7 +121,7 @@ app.get("/about", (c) =>
     </Layout>
   )
 );
-// step 8: our own 404 and 500 pages
+
 app.notFound((c) =>
   c.html(
     <Layout title="Not found">
@@ -142,6 +149,4 @@ app.get("/boom", () => {
   throw new Error("Boom: a test error");
 });
 
-app.get("/watch", (c) => c.text("I restarted on my own\n"));
-
-export default app; // Bun sees a default export with fetch() and serves it
+export default app;
