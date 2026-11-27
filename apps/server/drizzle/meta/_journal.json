@@ -15,6 +15,13 @@
       "when": 1795806256015,
       "tag": "0001_routes-and-users",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795816195197,
+      "tag": "0002_buildings-search",
+      "breakpoints": true
     }
   ]
 }
