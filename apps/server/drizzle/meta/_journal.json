@@ -29,6 +29,13 @@
       "when": 1795816949552,
       "tag": "0003_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795882079106,
+      "tag": "0004_sessions",
+      "breakpoints": true
     }
   ]
 }
