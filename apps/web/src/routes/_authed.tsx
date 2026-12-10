@@ -1,4 +1,4 @@
-// apps/web/src/routes/_authed.tsx — every page behind sign-in: the _ keeps it out of the URL
+// apps/web/src/routes/_authed.tsx – every page behind sign-in: the _ keeps it out of the URL
 import { useQueryClient } from "@tanstack/react-query";
 import {
   createFileRoute,
@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { signOut } from "../api";
+import { authClient } from "../auth-client";
 import { meQuery } from "../queries";
 
 export const Route = createFileRoute("/_authed")({
@@ -37,7 +37,8 @@ function Authed() {
   const navigate = useNavigate();
 
   async function handleSignOut() {
-    await signOut();
+    // Better Auth deletes the session row and clears the cookie
+    await authClient.signOut();
     // the next person at this computer must not see this one's cached data
     queryClient.clear();
     await navigate({ to: "/sign-in" });
@@ -46,7 +47,7 @@ function Authed() {
   return (
     <>
       <header className="border-b">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 p-2">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <nav className="flex flex-wrap gap-1">
             {/* activeOptions.exact: "/" would otherwise be active on every page */}
             <Link

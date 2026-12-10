@@ -8,6 +8,13 @@
       "when": 1796928891285,
       "tag": "0000_postgres",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796934392504,
+      "tag": "0001_better-auth",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,4 @@
-// src/index.tsx — the office site
+// src/index.tsx – the office site
 
 import { readdir } from "node:fs/promises";
 import { serveStatic } from "@hono/bun";
@@ -7,7 +7,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { openAPIRouteHandler } from "hono-openapi";
-import { authApi } from "./auth";
+import { auth } from "./auth";
 import { buildingsApi } from "./buildings";
 import { team } from "./data";
 import { entrancesApi } from "./entrances";
@@ -88,7 +88,8 @@ app.get("/teapot", (c) => {
 });
 app.get("/home", (c) => c.redirect("/"));
 
-app.route("/api/auth", authApi);
+// every /api/auth/* request is Better Auth's: sign-in/email, sign-out, get-session, ...
+app.on(["GET", "POST"], "/api/auth/*", (c) => auth.handler(c.req.raw));
 app.route("/api/buildings", buildingsApi);
 app.route("/api/entrances", entrancesApi);
 app.route("/api/surveys", surveysApi);
@@ -102,7 +103,11 @@ app.get(
     documentation: {
       components: {
         securitySchemes: {
-          session: { in: "cookie", name: "session", type: "apiKey" },
+          session: {
+            in: "cookie",
+            name: "better-auth.session_token",
+            type: "apiKey",
+          },
         },
       },
       info: { title: "The office API", version: "1.0.0" },
@@ -137,7 +142,7 @@ app.get("/files", async (c) => {
       <ul>
         {files.map((file) => (
           <li>
-            <a href={`/${file.name}`}>{file.name}</a> — {file.size} bytes
+            <a href={`/${file.name}`}>{file.name}</a> - {file.size} bytes
           </li>
         ))}
       </ul>
@@ -162,7 +167,7 @@ app.notFound((c) =>
     ? problem(c, 404, `No route at ${c.req.method} ${c.req.path}`)
     : c.html(
         <Layout title="Not found">
-          <h1>404 — nothing here</h1>
+          <h1>404 – nothing here</h1>
           <p>
             No page at <code>{c.req.path}</code>. <a href="/">Back home</a>
           </p>
