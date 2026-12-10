@@ -1,40 +1,12 @@
 {
   "version": "7",
-  "dialect": "sqlite",
+  "dialect": "postgresql",
   "entries": [
     {
       "idx": 0,
-      "version": "6",
-      "when": 1794691549486,
-      "tag": "0000_the-contract",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "6",
-      "when": 1795806256015,
-      "tag": "0001_routes-and-users",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "6",
-      "when": 1795816195197,
-      "tag": "0002_buildings-search",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "6",
-      "when": 1795816949552,
-      "tag": "0003_accounts",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "6",
-      "when": 1795882079106,
-      "tag": "0004_sessions",
+      "version": "7",
+      "when": 1796928891285,
+      "tag": "0000_postgres",
       "breakpoints": true
     }
   ]
